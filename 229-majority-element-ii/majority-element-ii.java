@@ -1,16 +1,16 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
         int n=nums.length;
-        List<Integer> list=new ArrayList<>();
         HashMap<Integer,Integer> map=new HashMap<>();
-        for(int i=0;i<n;i++){
-            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+        List<Integer> ans=new ArrayList<>();
+        for(int x:nums){
+            map.put(x,map.getOrDefault(x,0)+1);
         }
-        for(Map.Entry<Integer,Integer> entry: map.entrySet()){
-            if(entry.getValue()>n/3){
-                list.add(entry.getKey());
-            }
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+         if(entry.getValue()>n/3){
+            ans.add(entry.getKey());
+         }
         }
-        return list;
+        return ans;
     }
 }
