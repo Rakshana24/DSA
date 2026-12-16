@@ -9,7 +9,13 @@ class Solution {
             }
         }
         if(index==-1){
-            Arrays.sort(nums);
+            int r=n-1;
+            for(int i=0;i<n/2;i++){
+                int temp=nums[i];
+                nums[i]=nums[r];
+                nums[r]=temp;
+                r--;
+            }
             return;
         }
         for(int i=n-1;i>=index;i--){
